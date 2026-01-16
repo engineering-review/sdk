@@ -2,8 +2,7 @@ import {
   BaseError,
   ErrorMessage,
   LiFiErrorCode,
-  type LiFiStep,
-  type Process,
+  type LiFiStepExtended,
   SDKError,
   TransactionError,
   UnknownError,
@@ -11,18 +10,17 @@ import {
 
 export const parseSuiErrors = async (
   e: Error,
-  step?: LiFiStep,
-  process?: Process
+  step?: LiFiStepExtended
 ): Promise<SDKError> => {
   if (e instanceof SDKError) {
     e.step = e.step ?? step
-    e.process = e.process ?? process
+    e.execution = e.execution ?? step?.execution
     return e
   }
 
   const baseError = handleSpecificErrors(e)
 
-  return new SDKError(baseError, step, process)
+  return new SDKError(baseError, step, step?.execution)
 }
 
 const handleSpecificErrors = (e: any) => {

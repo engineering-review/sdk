@@ -34,7 +34,7 @@ export {
   stopRouteExecution,
   updateRouteExecution,
 } from './core/execution.js'
-export { StatusManager } from './core/StatusManager.js'
+export { StatusManager } from './core/statusManager/StatusManager.js'
 export { stepComparison } from './core/stepComparison.js'
 export { waitForDestinationChainTransaction } from './core/waitForDestinationChainTransaction.js'
 export { BaseError } from './errors/baseError.js'
@@ -65,9 +65,6 @@ export type {
   GetContractCallsResult,
   InteractionSettings,
   LiFiStepExtended,
-  Process,
-  ProcessStatus,
-  ProcessType,
   RequestInterceptor,
   RouteExecutionData,
   RouteExecutionDataDictionary,
@@ -81,10 +78,12 @@ export type {
   StepExecutor,
   StepExecutorOptions,
   StepExtended,
+  Transaction,
   TransactionMethodType,
   TransactionParameters,
   TransactionRequestParameters,
   TransactionRequestUpdateHook,
+  TransactionType,
   UpdateRouteHook,
 } from './types/core.js'
 export { checkPackageUpdates } from './utils/checkPackageUpdates.js'

@@ -8,7 +8,6 @@ import type {
   SDKProvider,
 } from '../types/core.js'
 import { executionState } from './executionState.js'
-import { prepareRestart } from './prepareRestart.js'
 
 /**
  * Execute a route.
@@ -74,7 +73,10 @@ export const resumeRoute = async (
     }
   }
 
-  prepareRestart(route)
+  // Prepare restart
+  for (const step of route.steps) {
+    step.transactionRequest = undefined
+  }
 
   return executeRoute(client, route, executionOptions)
 }
